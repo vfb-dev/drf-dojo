@@ -24,7 +24,7 @@ Aqui eu aplico tudo o que estou aprendendo sobre construção de APIs RESTful co
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/your-username/drf-lab.git
+git clone https://github.com/AppRonin/drf-lab.git
 cd drf-lab
 ````
 
