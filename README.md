@@ -1,78 +1,60 @@
-# 🧠 Django DRF Learning Repo
+# DRF Dojo
 
-Este é meu repositório de aprendizado pessoal, construído com **Django** e **Django REST Framework (DRF)**.  
-Aqui eu aplico tudo o que estou aprendendo sobre construção de APIs RESTful com Python e Django.
+Welcome to my personal **DRF Dojo**!
+This repository contains hands-on experiments that helped me learn how to build REST APIs with **Django REST Framework (DRF)**.
 
----
+## What I’ve Learned
 
-## 🔧 O que aprendi e pratiquei
+### **REST API Fundamentals**
 
-- ✅ **Function-Based Views (FBV)**
-- ✅ **Class-Based Views (CBV)**
-- ✅ **Mixins**
-- ✅ **Generic Views**
-- ✅ **ViewSets e Routers**
-- ✅ **Nested Serializers**
-- ✅ **Paginação**
-- ✅ **Filtragem e Ordenação**
-- ✅ **CRUD completo via API REST**
+* **Function-Based Views** – Handling student requests with `@api_view`.
+* **CRUD Operations** – Creating, reading, updating, and deleting student records.
+* **HTTP Status Codes** – Returning `201 Created` for a new student and `404 Not Found` when a student doesn’t exist.
 
----
+### **Views & Routing**
 
-## 🚀 Como rodar o projeto
+* **Class-Based Views** – Writing separate methods for each HTTP verb with `APIView`.
+* **Mixins & Generic Views** – Reusing common actions to build list and detail endpoints.
+* **ViewSets & Routers** – Pairing `ModelViewSet` with `DefaultRouter` to generate employee routes under `/api/v1/employees/`.
 
-### 1. Clone o repositório
+### **Serializers & Relationships**
 
-```bash
-git clone https://github.com/AppRonin/drf-lab.git
-cd drf-lab
-````
+* **Model Serializers** – Turning Django model instances into response data and validating incoming requests.
+* **Foreign Keys** – Linking blog posts to authors and comments to posts.
+* **Nested Serializers** – Including each post’s comments in the same API response.
 
-### 2. Crie e ative um ambiente virtual
+### **Filtering, Search & Pagination**
 
-```bash
-python -m venv venv
-source venv/bin/activate   # No Windows: venv\Scripts\activate
-```
+* **Custom Filters** – Finding employees by name, job title, or a range of employee IDs.
+* **Search & Ordering** – Searching blog titles and content with `q` and sorting results with `order-by`.
+* **Pagination** – Using `limit` and `offset` for blog posts and `page_num` and `page_size` for employees.
 
-### 3. Instale as dependências
+### **Authentication & Permissions**
 
-```bash
-pip install -r requirements.txt
-```
+* **User Registration** – Checking that passwords match and the email address is available.
+* **JWT Authentication** – Issuing access and refresh tokens at registration and renewing access tokens.
+* **Object-Level Permissions** – Allowing only the author to edit or delete a blog post.
 
-### 4. Rode as migrações e inicie o servidor
+## Project Structure
 
 ```bash
-python manage.py migrate
-python manage.py runserver
+drf-dojo/
+├── api/
+│   ├── filters.py        # Employee filters
+│   ├── paginations.py    # Custom employee pagination
+│   ├── permissions.py    # Admin and author permissions
+│   ├── serializers.py    # Students, employees, and registration
+│   ├── urls.py           # API routes and router
+│   └── views.py          # API views and viewsets
+├── blogs/                # Blog and comment models and serializers
+├── drf_lab/              # Django settings and root URLs
+├── employees/            # Employee model and migrations
+├── students/             # Student model and basic Django view
+├── user/                 # Starter Django app
+├── manage.py             # Django management commands
+└── README.md             # You are here!
 ```
 
-### 5. Acesse o projeto
+## Author
 
-* API Root: [http://127.0.0.1:8000/api/](http://127.0.0.1:8000/api/)
-* Admin Panel: [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/)
-
----
-
-## 📁 Estrutura do Projeto
-
-```
-drf_lab/
-├── api/             # App principal com views, serializers, urls
-├── drf_lab/         # Configurações do projeto
-├── manage.py
-└── requirements.txt
-```
-
----
-
-## 🧪 Próximos Passos
-
-* 🔒 Adicionar autenticação com JWT
-* 📄 Adicionar documentação (Swagger ou drf-spectacular)
-* ✅ Escrever testes automatizados
-* 🐳 Adicionar suporte a Docker
-* 🚀 Fazer deploy para uma plataforma (ex: Railway, Render)
-
----
+vfb-dev — Turning ideas into web apps
